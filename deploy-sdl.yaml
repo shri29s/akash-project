@@ -2,7 +2,7 @@ version: "2.0"
 
 services:
   app:
-    image: your-dockerhub-username/akash-demo:latest
+    image: shri29s/akash-calc:latest
     expose:
       - port: 8080
         as: 80

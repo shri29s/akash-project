@@ -1,0 +1,38 @@
+version: "2.0"
+
+services:
+  app:
+    image: shri29s/akash-calc:latest
+    expose:
+      - port: 8080
+        as: 80
+        to:
+          - global: true
+
+profiles:
+  compute:
+    app:
+      resources:
+        cpu:
+          units: 0.5
+        memory:
+          size: 512Mi
+        storage:
+          size: 1Gi
+  placement:
+    akash:
+      attributes:
+        host: akash
+      signedBy:
+        anyOf:
+          - "akash1vz375dkt0c60annyp6mkzeejfq0qpyevhseu05"
+      pricing:
+        app:
+          denom: uakt
+          amount: 100
+
+deployment:
+  app:
+    akash:
+      profile: app
+      count: 1
